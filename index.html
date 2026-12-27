@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a0f1f">
+  <title>Una sorpresa para ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fondo ambiental animado: cielo crepuscular, bokeh y pétalos/corazones flotantes -->
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <div class="resplandores" aria-hidden="true">
+    <span class="orbe orbe-1"></span>
+    <span class="orbe orbe-2"></span>
+    <span class="orbe orbe-3"></span>
+  </div>
+
+  <!-- Barra de progreso de lectura -->
+  <div id="progresoLectura" aria-hidden="true"></div>
+
+  <!-- PORTADA: Sobre romántico interactivo -->
+  <section id="portada" aria-label="Portada de la sorpresa">
+    <p class="ceja-portada">Con todo mi amor</p>
+    <h1 id="textoPortada"></h1>
+
+    <button id="abrirSobre" class="sobre-btn" type="button" aria-label="Abrir el sobre con tu sorpresa">
+      <span class="sobre" aria-hidden="true">
+        <span class="sobre-fondo"></span>
+        <span class="sobre-hoja">
+          <span class="hoja-linea"></span>
+          <span class="hoja-linea corta"></span>
+          <span class="hoja-corazon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+        </span>
+        <span class="sobre-solapa-izq"></span>
+        <span class="sobre-solapa-der"></span>
+        <span class="sobre-solapa-inf"></span>
+        <span class="sobre-tapa"></span>
+        <span class="sello-cera">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+      </span>
+      <span class="accion-abrir">
+        <span class="btn-abrir">Abrir sorpresa</span>
+        <span class="pista-tocar">Toca el sobre para descubrirla</span>
+      </span>
+    </button>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido" hidden>
+    <!-- Encabezado romántico -->
+    <header class="hero revelar">
+      <div class="ornamento" aria-hidden="true">
+        <span class="linea"></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="linea"></span>
+      </div>
+      <h2 id="titulo"></h2>
+      <p class="subtitulo">Un rincón guardado especialmente para nosotros</p>
+      <a href="#seccionCarta" class="enlace-bajar" aria-label="Ir a la carta">
+        <span>Leer mi carta</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Sección de recuerdos / Galería Polaroid -->
+    <section id="seccionFotos" class="seccion-fotos" aria-label="Nuestros recuerdos en fotos">
+      <div class="cabecera-galeria revelar">
+        <span class="etiqueta-galeria">Nuestros recuerdos</span>
+        <div class="controles-galeria">
+          <span id="contadorFotos" class="contador-fotos" aria-live="polite">1 / 6</span>
+          <button id="toggleVista" class="btn-vista" type="button" aria-pressed="false" aria-label="Cambiar entre carrusel y cuadrícula">
+            <svg class="icono-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <svg class="icono-carrusel" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="12" height="16" rx="2"/>
+              <line x1="2" y1="7" x2="2" y2="17"/>
+              <line x1="22" y1="7" x2="22" y2="17"/>
+            </svg>
+            <span id="textoVista">Ver todas</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="collage" class="collage vista-carrusel" role="region" aria-label="Galería de fotos"></div>
+
+      <div class="indicadores-wrapper">
+        <div id="puntosGaleria" class="puntos-galeria" role="tablist" aria-label="Seleccionar foto"></div>
+        <p class="pista-galeria">Desliza para recorrer · Toca una foto para ampliarla</p>
+      </div>
+    </section>
+
+    <!-- Sección de la carta -->
+    <section id="seccionCarta" class="seccion-carta" aria-label="Carta de amor">
+      <article id="carta" class="carta revelar">
+        <div class="carta-sello-top" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="carta-cabecera">
+          <p id="saludo" class="saludo"></p>
+        </div>
+        <div id="parrafos" class="parrafos"></div>
+        <footer class="carta-pie">
+          <div class="ornamento-carta" aria-hidden="true">
+            <span class="linea"></span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="linea"></span>
+          </div>
+          <p id="firma" class="firma"></p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Cierre interactivo -->
+    <footer class="cierre revelar">
+      <p class="frase-cierre">Y lo mejor de nuestra historia apenas comienza</p>
+      <button id="enviarAmor" class="btn-amor" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Envía un abrazo</span>
+      </button>
+      <p id="mensajeAmor" class="mensaje-amor" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <!-- Reproductor flotante minimalista -->
+  <div id="reproductor" class="reproductor" hidden role="region" aria-label="Reproductor de música">
+    <button id="musica" class="musica-btn" type="button" aria-label="Reproducir canción">
+      <span class="vinilo" aria-hidden="true">
+        <span class="vinilo-centro"></span>
+      </span>
+      <span class="musica-iconos" aria-hidden="true">
+        <svg class="icono-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <polygon points="7 4 20 12 7 20 7 4"/>
+        </svg>
+        <svg class="icono-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </span>
+    </button>
+    <div class="musica-info">
+      <div class="musica-cabecera">
+        <span id="estadoMusica" class="musica-titulo">Nuestra canción</span>
+        <span class="ecualizador" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </div>
+      <div class="musica-progreso" id="barraMusica" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <span id="progresoAudio"></span>
+      </div>
+    </div>
+    <span id="tiempoAudio" class="musica-tiempo">0:00</span>
+  </div>
+  <audio id="audio" loop preload="metadata"></audio>
+
+  <!-- Visor Lightbox para ampliar fotos -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="cerrarLightbox" class="lb-cerrar" type="button" aria-label="Cerrar foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <button id="lbAnterior" class="lb-nav lb-prev" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <figure class="lb-marco">
+      <img id="lbImagen" src="" alt="">
+      <figcaption id="lbPie"></figcaption>
+      <span id="lbContador" class="lb-contador"></span>
+    </figure>
+    <button id="lbSiguiente" class="lb-nav lb-next" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Capa para explosiones de corazones y destellos -->
+  <div id="capaParticulas" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
